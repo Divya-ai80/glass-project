@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Type Prediction System - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 960px;
+            background: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            padding: 60px 50px;
+            min-height: 600px;
+            background: white;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .slide h2 {
+            font-size: 42px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .slide h3 {
+            font-size: 28px;
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .slide p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .slide ul {
+            margin-left: 40px;
+            margin-bottom: 20px;
+        }
+
+        .slide li {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 16px;
+            color: #999;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #f5f5f5;
+            border-top: 1px solid #ddd;
+        }
+
+        button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .title-slide {
+            background: white;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title-slide h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .title-slide .subtitle {
+            font-size: 28px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .title-slide .description {
+            font-size: 22px;
+            color: #999;
+            margin-top: 30px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .column h3 {
+            margin-top: 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .presentation-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .slide {
+                page-break-after: always;
+                display: flex !important;
+                min-height: auto;
+                padding: 40px;
+            }
+
+            .slide-number {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide active">
+            <h1>Glass Type Prediction System</h1>
+            <p class="subtitle">Machine Learning Classification Project</p>
+            <p class="description">Internship Project Documentation</p>
+            <div class="slide-number">Slide 1 of 10</div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+            <h2>Introduction</h2>
+            <p>The Glass Type Prediction System is a web-based machine learning application designed to classify different types of glass based on their chemical composition.</p>
+            <h3>Key Features:</h3>
+            <ul>
+                <li>Analyzes nine distinct chemical properties of glass samples</li>
+                <li>Predicts glass type with good accuracy</li>
+                <li>User-friendly web interface for input and predictions</li>
+                <li>Built using Django web framework and scikit-learn</li>
+                <li>Complete machine learning workflow demonstration</li>
+            </ul>
+            <div class="slide-number">Slide 2 of 10</div>
+        </div>
+
+        <!-- Slide 3: Problem Statement -->
+        <div class="slide">
+            <h2>Problem Statement</h2>
+            <p>Traditional glass identification methods are time-consuming, expensive, and require specialized expertise.</p>
+            <h3>Applications:</h3>
+            <ul>
+                <li>Forensic Investigation - Identifying glass fragments at crime scenes</li>
+                <li>Quality Control - Ensuring manufactured glass meets requirements</li>
+                <li>Material Recycling - Proper sorting of glass waste</li>
+                <li>Research and Development - Quick identification during analysis</li>
+            </ul>
+            <p style="margin-top: 30px;"><strong>Solution:</strong> Develop an automated, accurate system that predicts glass type based on chemical composition measurements.</p>
+            <div class="slide-number">Slide 3 of 10</div>
+        </div>
+
+        <!-- Slide 4: Objectives -->
+        <div class="slide">
+            <h2>Project Objectives</h2>
+            <ul>
+                <li>Develop a robust machine learning classification model</li>
+                <li>Build a user-friendly web application using Django</li>
+                <li>Achieve high prediction accuracy through proper preprocessing</li>
+                <li>Enable real-time glass type predictions</li>
+                <li>Implement comprehensive input validation and error handling</li>
+                <li>Create clear documentation for future development</li>
+                <li>Deploy a fully functional working prototype</li>
+            </ul>
+            <div class="slide-number">Slide 4 of 10</div>
+        </div>
+
+        <!-- Slide 5: Scope -->
+        <div class="slide">
+            <h2>Project Scope</h2>
+            <div class="two-column">
+                <div class="column">
+                    <h3>In Scope:</h3>
+                    <ul>
+                        <li>7 types of glass classification</li>
+                        <li>9 chemical properties analysis</li>
+                        <li>Web interface</li>
+                        <li>Input validation</li>
+                        <li>Error handling</li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h3>Out of Scope:</h3>
+                    <ul>
+                        <li>User authentication</li>
+                        <li>Prediction history database</li>
+                        <li>Batch processing</li>
+                        <li>Mobile app</li>
+                        <li>API integration</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">Slide 5 of 10</div>
+        </div>
+
+        <!-- Slide 6: Technology Stack -->
+        <div class="slide">
+            <h2>Technology Stack</h2>
+            <h3>Backend & Framework:</h3>
+            <ul>
+                <li>Django 5.2.5 - Python web framework</li>
+                <li>Python 3.x - Programming language</li>
+            </ul>
+            <h3>Machine Learning:</h3>
+            <ul>
+                <li>scikit-learn - Random Forest Classifier</li>
+                <li>pandas - Data manipulation and analysis</li>
+                <li>joblib - Model persistence</li>
+                <li>numpy - Numerical computing</li>
+            </ul>
+            <h3>Frontend:</h3>
+            <ul>
+                <li>HTML5 & CSS3 - User interface</li>
+            </ul>
+            <div class="slide-number">Slide 6 of 10</div>
+        </div>
+
+        <!-- Slide 7: Implementation -->
+        <div class="slide">
+            <h2>Implementation Overview</h2>
+            <h3>Phase 1: Model Training</h3>
+            <ul>
+                <li>Dataset: glass.csv with 214 samples and 9 chemical features</li>
+                <li>Data preprocessing and label encoding</li>
+                <li>80-20 train-test split</li>
+                <li>Random Forest Classifier training</li>
+                <li>Model saved as glass_model.pkl</li>
+            </ul>
+            <h3>Phase 2: Web Application</h3>
+            <ul>
+                <li>Django project structure with predictor app</li>
+                <li>View functions for form display and prediction</li>
+                <li>Input validation and error handling</li>
+            </ul>
+            <div class="slide-number">Slide 7 of 10</div>
+        </div>
+
+        <!-- Slide 8: Results -->
+        <div class="slide">
+            <h2>Results & Performance</h2>
+            <h3>Classification Capabilities:</h3>
+            <ul>
+                <li>Building Windows (Float & Non-Float Processed)</li>
+                <li>Vehicle Windows (Float & Non-Float Processed)</li>
+                <li>Containers</li>
+                <li>Tableware</li>
+                <li>Headlamps</li>
+            </ul>
+            <h3>Performance Metrics:</h3>
+            <ul>
+                <li>Instant prediction response time</li>
+                <li>Reliable and accurate classification</li>
+                <li>Robust error handling</li>
+                <li>Efficient model inference</li>
+            </ul>
+            <div class="slide-number">Slide 8 of 10</div>
+        </div>
+
+        <!-- Slide 9: Summary -->
+        <div class="slide">
+            <h2>Summary</h2>
+            <h3>Key Achievements:</h3>
+            <ul>
+                <li>Successfully integrated ML model with web framework</li>
+                <li>Created practical solution for glass classification</li>
+                <li>Demonstrated complete machine learning workflow</li>
+                <li>Built user-friendly interface for non-technical users</li>
+            </ul>
+            <h3>Learning Outcomes:</h3>
+            <ul>
+                <li>Supervised learning and classification algorithms</li>
+                <li>Django web framework development</li>
+                <li>Data preprocessing and feature engineering</li>
+                <li>Model training, evaluation, and deployment</li>
+            </ul>
+            <div class="slide-number">Slide 9 of 10</div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide">
+            <h2>Conclusion</h2>
+            <p>The Glass Type Prediction System successfully demonstrates how machine learning can solve real-world classification problems and be packaged for practical use through web technologies.</p>
+            <h3>Impact:</h3>
+            <ul>
+                <li>Reduces time and cost of traditional glass identification</li>
+                <li>Valuable for forensic, manufacturing, and research applications</li>
+                <li>Maintains reliable accuracy while improving efficiency</li>
+            </ul>
+            <h3>Future Opportunities:</h3>
+            <ul>
+                <li>Additional ML algorithms for improved accuracy</li>
+                <li>Analytics dashboard and batch processing</li>
+                <li>API development and mobile application</li>
+            </ul>
+            <div class="slide-number">Slide 10 of 10</div>
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
