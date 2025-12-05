@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glass Type Prediction</title>
+    <style>
+        body {
+            background-color: white; /* teal background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            background: lightblue;
+            padding: 30px;
+            border: 2px solid #004d4d;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #023e8a;
+        }
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: black;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: lightcoral;
+        }
+        h2 {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Glass Type Prediction</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="RI">RI:</label>
+                <input type="text" name="RI" id="RI">
+            </div>
+            <div class="form-group">
+                <label for="Na">Na:</label>
+                <input type="text" name="Na" id="Na">
+            </div>
+            <div class="form-group">
+                <label for="Mg">Mg:</label>
+                <input type="text" name="Mg" id="Mg">
+            </div>
+            <div class="form-group">
+                <label for="Al">Al:</label>
+                <input type="text" name="Al" id="Al">
+            </div>
+            <div class="form-group">
+                <label for="Si">Si:</label>
+                <input type="text" name="Si" id="Si">
+            </div>
+            <div class="form-group">
+                <label for="K">K:</label>
+                <input type="text" name="K" id="K">
+            </div>
+            <div class="form-group">
+                <label for="Ca">Ca:</label>
+                <input type="text" name="Ca" id="Ca">
+            </div>
+            <div class="form-group">
+                <label for="Ba">Ba:</label>
+                <input type="text" name="Ba" id="Ba">
+            </div>
+            <div class="form-group">
+                <label for="Fe">Fe:</label>
+                <input type="text" name="Fe" id="Fe">
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <h2>Predicted Glass Type: {{ prediction }}</h2>
+        {% endif %}
+
+        {% if error %}
+            <h2 style="color:red;">Error: {{ error }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
